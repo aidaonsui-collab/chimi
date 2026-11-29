@@ -191,7 +191,9 @@ const ART = 400;
 
 /** The coin's picture, or (like the app's TokenArt) its ticker on a tint of its own. */
 function Art({ symbol, src }: { symbol: string; src?: string }) {
-  const frame = { width: ART, height: ART, borderRadius: 44, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", border: "2px solid rgba(255,255,255,0.10)" };
+  // Keep the shadow's blur small: resvg blurs in software, and an 80px blur under this tile took a card from 0.2 s to
+  // 1.3 s here and to 8 s on Vercel's smaller machines.
+  const frame = { width: ART, height: ART, borderRadius: 44, boxShadow: "0 16px 24px rgba(0,0,0,0.5)", border: "2px solid rgba(255,255,255,0.10)" };
   if (src) return <img src={src} width={ART} height={ART} style={{ ...frame, objectFit: "cover" }} />;
   const h = hueOf(symbol || "?");
   const text = fitText(symbol, 6);
