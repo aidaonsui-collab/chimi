@@ -13,6 +13,7 @@ import { toast } from "@/components/chimi/toast";
 import { EthLogo } from "@/components/chimi/token-logo";
 import { Note, PageHead } from "@/components/chimi/ui";
 import { useNow } from "@/components/chimi/rewards-bits";
+import { pageMeta } from "@/lib/chimi/share-rules";
 
 /*
  * Bridge: ETH from Ethereum to the same address on GIWA, in one transaction through GIWA's own bridge (the
@@ -22,7 +23,7 @@ import { useNow } from "@/components/chimi/rewards-bits";
  */
 
 export const Route = createFileRoute("/bridge")({
-  head: () => ({ meta: [{ title: "Bridge · Chimi" }, { name: "description", content: "Move ETH from Ethereum to GIWA in one transaction, through GIWA's own bridge." }] }),
+  head: () => ({ meta: pageMeta("bridge", NETWORK.name, NETWORK.l1?.name) }),
   component: BridgePage,
 });
 

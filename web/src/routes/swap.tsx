@@ -13,9 +13,10 @@ import { toast } from "@/components/chimi/toast";
 import { EthLogo, TokenLogo } from "@/components/chimi/token-logo";
 import { Modal, Note } from "@/components/chimi/ui";
 import { NETWORK } from "@/lib/chimi/network";
+import { pageMeta } from "@/lib/chimi/share-rules";
 
 export const Route = createFileRoute("/swap")({
-  head: () => ({ meta: [{ title: "Swap · Chimi" }] }),
+  head: () => ({ meta: pageMeta("swap", NETWORK.name, NETWORK.l1?.name) }),
   component: SwapPage,
 });
 

@@ -8,6 +8,8 @@ import { IconLock, IconPlus } from "@/components/chimi/icons";
 import { useChimi } from "@/components/chimi/provider";
 import { TokenLogo } from "@/components/chimi/token-logo";
 import { Empty, PageHead, Seg } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 /*
  * Every creator first-buy lock, newest first. Creators lock their first buy at launch in the public ChimiCreatorLock;
@@ -15,7 +17,7 @@ import { Empty, PageHead, Seg } from "@/components/chimi/ui";
  */
 
 export const Route = createFileRoute("/locks")({
-  head: () => ({ meta: [{ title: "Creator locks · Chimi" }, { name: "description", content: "Every creator first buy locked at launch on Chimi, with its schedule." }] }),
+  head: () => ({ meta: pageMeta("locks", NETWORK.name, NETWORK.l1?.name) }),
   component: LocksPage,
 });
 

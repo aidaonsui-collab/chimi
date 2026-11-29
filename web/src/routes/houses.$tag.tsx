@@ -10,9 +10,22 @@ import { HouseSeal } from "@/components/chimi/house-seal";
 import { IconChevronRight } from "@/components/chimi/icons";
 import { Empty } from "@/components/chimi/ui";
 import { DayBars, DojangMark, SectionLabel, Skeleton, Stat, WalletName } from "@/components/chimi/rewards-bits";
+import { pageCards, pageCardUrl, shareMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 export const Route = createFileRoute("/houses/$tag")({
-  head: ({ params }) => ({ meta: [{ title: `[${params.tag.toUpperCase()}] · Chimi houses` }] }),
+  head: ({ params }) => {
+    const card = pageCards(NETWORK.name).houses;
+    return {
+      meta: shareMeta({
+        title: `[${params.tag.toUpperCase()}] · Chimi houses`,
+        description: `The [${params.tag.toUpperCase()}] house on Chimi. ${card.description}`,
+        path: `/houses/${encodeURIComponent(params.tag)}`,
+        image: pageCardUrl("houses"),
+        alt: `Chimi: ${card.headline}`,
+      }),
+    };
+  },
   component: HousePage,
 });
 

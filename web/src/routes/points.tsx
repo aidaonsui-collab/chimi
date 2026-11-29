@@ -25,9 +25,11 @@ import {
   duration,
   useNow,
 } from "@/components/chimi/rewards-bits";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 export const Route = createFileRoute("/points")({
-  head: () => ({ meta: [{ title: "Points · Chimi" }] }),
+  head: () => ({ meta: pageMeta("points", NETWORK.name, NETWORK.l1?.name) }),
   component: PointsPage,
 });
 

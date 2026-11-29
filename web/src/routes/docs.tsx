@@ -13,12 +13,16 @@ import { IconExternal } from "@/components/chimi/icons";
 import { useChimi } from "@/components/chimi/provider";
 import { CopyButton, PageHead } from "@/components/chimi/ui";
 import { NETWORK } from "@/lib/chimi/network";
+import { pageMeta } from "@/lib/chimi/share-rules";
 
 /**
  * How Chimi works, on one page: a short section per part of the app, with the numbers read from the same rules and
  * deployment the app runs on, so the page can't drift from what the contracts and the app do.
  */
-export const Route = createFileRoute("/docs")({ component: Docs });
+export const Route = createFileRoute("/docs")({
+  head: () => ({ meta: pageMeta("docs", NETWORK.name, NETWORK.l1?.name) }),
+  component: Docs,
+});
 
 const explorer = giwaChain.blockExplorers.default.url;
 

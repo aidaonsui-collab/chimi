@@ -16,9 +16,10 @@ import { toast } from "@/components/chimi/toast";
 import { TokenArt } from "@/components/chimi/token-logo";
 import { Note, PageHead } from "@/components/chimi/ui";
 import { NETWORK } from "@/lib/chimi/network";
+import { pageMeta } from "@/lib/chimi/share-rules";
 
 export const Route = createFileRoute("/launch")({
-  head: () => ({ meta: [{ title: "Launch a coin · Chimi" }] }),
+  head: () => ({ meta: pageMeta("launch", NETWORK.name, NETWORK.l1?.name) }),
   component: LaunchPage,
 });
 
