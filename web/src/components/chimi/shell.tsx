@@ -28,6 +28,7 @@ import {
   IconSearch,
   IconSwap,
   IconTraders,
+  IconX,
 } from "@/components/chimi/icons";
 import { useChimi } from "@/components/chimi/provider";
 import { useNow } from "@/components/chimi/rewards-bits";
@@ -325,6 +326,9 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Chimi's own X account. */
+const CHIMI_X = "https://x.com/chimi_giwa";
+
 function Footer() {
   const { deployment } = useChimi();
   const explorer = giwaChain.blockExplorers.default.url;
@@ -343,6 +347,10 @@ function Footer() {
             How Chimi works
             <IconChevronRight size={14} />
           </HowItWorks>
+          <a href={CHIMI_X} target="_blank" rel="noreferrer" className={`mt-4 flex w-fit items-center gap-2 text-sm ${link}`}>
+            <IconX size={15} />
+            Follow @chimi_giwa on X
+          </a>
         </div>
         <div className="grid content-start gap-2.5 text-sm">
           <p className="th uppercase">Trade</p>
