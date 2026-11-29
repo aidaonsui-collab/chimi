@@ -15,9 +15,11 @@ import { PairMark } from "@/components/chimi/pair-mark";
 import { useChimi } from "@/components/chimi/provider";
 import { toast } from "@/components/chimi/toast";
 import { Empty, PageHead } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 export const Route = createFileRoute("/pools")({
-  head: () => ({ meta: [{ title: "Pools · Chimi" }] }),
+  head: () => ({ meta: pageMeta("pools", NETWORK.name, NETWORK.l1?.name) }),
   component: PoolsPage,
 });
 

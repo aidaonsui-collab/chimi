@@ -43,6 +43,8 @@ import { Route as MainnetAdminRouteImport } from './routes/mainnet_.admin'
 import { Route as PoolAddressRouteImport } from './routes/pool.$address'
 import { Route as UAddressRouteImport } from './routes/u.$address'
 import { Route as ApiKeeperFlywheelRouteImport } from './routes/api/keeper/flywheel'
+import { Route as ApiCardCoinAddressRouteImport } from './routes/api/card.coin.$address'
+import { Route as ApiCardPageKeyRouteImport } from './routes/api/card.page.$key'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -214,6 +216,16 @@ const ApiKeeperFlywheelRoute = ApiKeeperFlywheelRouteImport.update({
   path: '/api/keeper/flywheel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCardCoinAddressRoute = ApiCardCoinAddressRouteImport.update({
+  id: '/api/card/coin/$address',
+  path: '/api/card/coin/$address',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCardPageKeyRoute = ApiCardPageKeyRouteImport.update({
+  id: '/api/card/page/$key',
+  path: '/api/card/page/$key',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -250,6 +262,8 @@ export interface FileRoutesByFullPath {
   '/u/$address': typeof UAddressRoute
   '/houses/': typeof HousesIndexRoute
   '/api/keeper/flywheel': typeof ApiKeeperFlywheelRoute
+  '/api/card/coin/$address': typeof ApiCardCoinAddressRoute
+  '/api/card/page/$key': typeof ApiCardPageKeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -286,6 +300,8 @@ export interface FileRoutesByTo {
   '/u/$address': typeof UAddressRoute
   '/houses': typeof HousesIndexRoute
   '/api/keeper/flywheel': typeof ApiKeeperFlywheelRoute
+  '/api/card/coin/$address': typeof ApiCardCoinAddressRoute
+  '/api/card/page/$key': typeof ApiCardPageKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -323,6 +339,8 @@ export interface FileRoutesById {
   '/u/$address': typeof UAddressRoute
   '/houses/': typeof HousesIndexRoute
   '/api/keeper/flywheel': typeof ApiKeeperFlywheelRoute
+  '/api/card/coin/$address': typeof ApiCardCoinAddressRoute
+  '/api/card/page/$key': typeof ApiCardPageKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -361,6 +379,8 @@ export interface FileRouteTypes {
     | '/u/$address'
     | '/houses/'
     | '/api/keeper/flywheel'
+    | '/api/card/coin/$address'
+    | '/api/card/page/$key'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -397,6 +417,8 @@ export interface FileRouteTypes {
     | '/u/$address'
     | '/houses'
     | '/api/keeper/flywheel'
+    | '/api/card/coin/$address'
+    | '/api/card/page/$key'
   id:
     | '__root__'
     | '/'
@@ -433,6 +455,8 @@ export interface FileRouteTypes {
     | '/u/$address'
     | '/houses/'
     | '/api/keeper/flywheel'
+    | '/api/card/coin/$address'
+    | '/api/card/page/$key'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -470,6 +494,8 @@ export interface RootRouteChildren {
   UAddressRoute: typeof UAddressRoute
   HousesIndexRoute: typeof HousesIndexRoute
   ApiKeeperFlywheelRoute: typeof ApiKeeperFlywheelRoute
+  ApiCardCoinAddressRoute: typeof ApiCardCoinAddressRoute
+  ApiCardPageKeyRoute: typeof ApiCardPageKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -712,6 +738,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiKeeperFlywheelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/card/coin/$address': {
+      id: '/api/card/coin/$address'
+      path: '/api/card/coin/$address'
+      fullPath: '/api/card/coin/$address'
+      preLoaderRoute: typeof ApiCardCoinAddressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/card/page/$key': {
+      id: '/api/card/page/$key'
+      path: '/api/card/page/$key'
+      fullPath: '/api/card/page/$key'
+      preLoaderRoute: typeof ApiCardPageKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -750,6 +790,8 @@ const rootRouteChildren: RootRouteChildren = {
   UAddressRoute: UAddressRoute,
   HousesIndexRoute: HousesIndexRoute,
   ApiKeeperFlywheelRoute: ApiKeeperFlywheelRoute,
+  ApiCardCoinAddressRoute: ApiCardCoinAddressRoute,
+  ApiCardPageKeyRoute: ApiCardPageKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

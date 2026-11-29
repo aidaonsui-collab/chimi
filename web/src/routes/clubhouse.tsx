@@ -20,6 +20,8 @@ import { DojangMark, useNow } from "@/components/chimi/rewards-bits";
 import { Highlights, TopTraders } from "@/components/chimi/social";
 import { toast } from "@/components/chimi/toast";
 import { Blockie, Empty, Seg, TraderLink } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 /**
  * The social side of Chimi. Three tiles say what the last day was about; under them the feed (who bought, sold,
@@ -29,6 +31,7 @@ import { Blockie, Empty, Seg, TraderLink } from "@/components/chimi/ui";
 type View = "feed" | "leaderboard";
 
 export const Route = createFileRoute("/clubhouse")({
+  head: () => ({ meta: pageMeta("clubhouse", NETWORK.name, NETWORK.l1?.name) }),
   validateSearch: (search: Record<string, unknown>): { view?: "leaderboard" } => ({ view: search.view === "leaderboard" ? "leaderboard" : undefined }),
   component: Clubhouse,
 });

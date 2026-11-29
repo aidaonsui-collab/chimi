@@ -12,12 +12,17 @@ import { HomeIntro } from "@/components/chimi/home-intro";
 import { useChimi } from "@/components/chimi/provider";
 import { useNow } from "@/components/chimi/rewards-bits";
 import { Empty } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 /**
  * The home page is the board: the roof banner, then every coin on Chimi, with the live trades and the day's leaders
  * over it. What the traders are doing and saying, the feed, lives on the Traders page.
  */
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  head: () => ({ meta: pageMeta("home", NETWORK.name, NETWORK.l1?.name) }),
+  component: Home,
+});
 
 function Home() {
   const { coins, deployment, preview, note, refresh, loading } = useChimi();

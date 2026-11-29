@@ -8,9 +8,11 @@ import { HouseSeal } from "@/components/chimi/house-seal";
 import { IconChevronRight, IconPlus } from "@/components/chimi/icons";
 import { SectionLabel, Skeleton } from "@/components/chimi/rewards-bits";
 import { Empty } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
+import { NETWORK } from "@/lib/chimi/network";
 
 export const Route = createFileRoute("/houses/")({
-  head: () => ({ meta: [{ title: "Houses · Chimi" }] }),
+  head: () => ({ meta: pageMeta("houses", NETWORK.name, NETWORK.l1?.name) }),
   component: HousesPage,
 });
 

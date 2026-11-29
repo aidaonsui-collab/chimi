@@ -49,6 +49,9 @@ import { BurnCard } from "@/components/chimi/burn-card";
 import { toast } from "@/components/chimi/toast";
 import { EthLogo, TokenLogo } from "@/components/chimi/token-logo";
 import { Blockie, Change, CopyButton, Empty, Modal, Note, Seg, TraderLink } from "@/components/chimi/ui";
+import { createServerFn } from "@tanstack/react-start";
+import { NETWORK } from "@/lib/chimi/network";
+import { coinMeta } from "@/lib/chimi/share-rules";
 
 export const Route = createFileRoute("/coin/$address")({
   // ?copy=<wallet>&eth=<their size> opens the page ready to copy that wallet's buy (the Copy button in the feed).
@@ -60,8 +63,20 @@ export const Route = createFileRoute("/coin/$address")({
     tab: search.tab === "comments" || search.tab === "trades" || search.tab === "holders" || search.tab === "x" ? search.tab : undefined,
     c: typeof search.c === "string" && /^[0-9a-z-]{1,40}$/.test(search.c) ? search.c : undefined,
   }),
+  // The link's preview card names the coin. It's read only when the page is sent from the server, which is what an app
+  // fetching a pasted link gets; moving between pages in the app doesn't wait on it (the tab's title follows the coin
+  // once the page has it).
+  loader: async ({ params }) => ({ share: typeof window === "undefined" ? await readCoinShare({ data: params.address }) : undefined }),
+  head: ({ params, loaderData }) => ({ meta: coinMeta(params.address, loaderData?.share, NETWORK.name) }),
   component: CoinPage,
 });
+
+const readCoinShare = createServerFn({ method: "GET" })
+  .validator((address: string) => address)
+  .handler(async ({ data }) => {
+    const { coinCardQuick } = await import("@/server/card/coin");
+    return coinCardQuick(data);
+  });
 
 const SLIPPAGE = [100, 200, 500];
 

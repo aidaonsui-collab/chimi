@@ -6,6 +6,7 @@ import { ordinal, PERKS, shareText } from "@/lib/chimi/waitlist-rules";
 import { useWaitlist } from "@/lib/chimi/waitlist";
 import { IconArrowRight, IconCheck, IconExternal, IconHouse, IconPoints, IconWallet, IconX } from "@/components/chimi/icons";
 import { Note } from "@/components/chimi/ui";
+import { pageMeta } from "@/lib/chimi/share-rules";
 
 /*
  * The mainnet waitlist. Chimi runs on GIWA Sepolia until GIWA mainnet opens; a wallet that joins here (one signature,
@@ -14,14 +15,7 @@ import { Note } from "@/components/chimi/ui";
  */
 
 export const Route = createFileRoute("/mainnet")({
-  head: () => ({
-    meta: [
-      { title: "Mainnet waitlist · Chimi" },
-      { name: "description", content: "Be first through the gate: join the Chimi mainnet waitlist. One signature, no gas." },
-      { property: "og:title", content: "Chimi mainnet waitlist" },
-      { property: "og:description", content: "Be first through the gate: join the Chimi mainnet waitlist. One signature, no gas." },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("mainnet", NETWORK.name, NETWORK.l1?.name) }),
   component: MainnetPage,
 });
 

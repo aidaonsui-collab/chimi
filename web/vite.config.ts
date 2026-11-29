@@ -7,6 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   server: { host: "127.0.0.1", port: 5173 },
   resolve: { tsconfigPaths: true },
+  // The preview cards (src/server/card/render.tsx) build in resvg's engine with `?inline`, which needs .wasm counted as an asset.
+  assetsInclude: ["**/*.wasm"],
   plugins: [
     tailwindcss(),
     tanstackStart(),

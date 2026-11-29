@@ -59,6 +59,20 @@ async function readExplorerIcon(token: Address): Promise<string | undefined> {
   }
 }
 
+/** One coin's picture: the one its creator set on Chimi, else the explorer's. For the coin's preview card. */
+export async function tokenImage(token: Address): Promise<string | undefined> {
+  let rec: TokenMetaRecord | null = lastGood.get(token.toLowerCase()) ?? null;
+  if (kvReady()) {
+    try {
+      rec = (await kvGetJson<TokenMetaRecord>(KEY(token))) ?? rec;
+      if (rec) lastGood.set(token.toLowerCase(), rec);
+    } catch {
+      /* the last good record, if this instance has one */
+    }
+  }
+  return rec?.imageUrl || (await readExplorerIcon(token));
+}
+
 export async function getTokenMeta(request: Request) {
   const url = new URL(request.url);
   const tokens = [
